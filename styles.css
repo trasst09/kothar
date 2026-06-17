@@ -1,0 +1,568 @@
+:root {
+  --crimson: #8b0000;
+  --crimson-bright: #bc1f1f;
+  --slate: #708090;
+  --platinum: #e5e5e5;
+  --charcoal: #121212;
+  --charcoal-soft: #181b1f;
+  --line: rgba(229, 229, 229, 0.16);
+  --line-strong: rgba(229, 229, 229, 0.34);
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+  --max-width: 1180px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: Bahnschrift, "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--platinum);
+  background:
+    linear-gradient(rgba(229, 229, 229, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(229, 229, 229, 0.04) 1px, transparent 1px),
+    radial-gradient(circle at top, rgba(139, 0, 0, 0.22), transparent 34%),
+    var(--charcoal);
+  background-size: 48px 48px, 48px 48px, auto, auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+.site-shell {
+  min-height: 100vh;
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  backdrop-filter: blur(18px);
+  background: rgba(18, 18, 18, 0.9);
+  border-bottom: 1px solid var(--line);
+}
+
+.nav,
+.section,
+.page-hero,
+.site-footer {
+  width: min(calc(100% - 2rem), var(--max-width));
+  margin: 0 auto;
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 84px;
+}
+
+.brand,
+.footer-title,
+.eyebrow,
+.section-kicker,
+.footer-bar,
+.nav-link,
+.nav-node,
+.briefing-cta {
+  font-family: Consolas, "Courier New", monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+}
+
+.brand {
+  color: var(--platinum);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav-menu {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav-group {
+  position: relative;
+}
+
+.nav-node,
+.nav-link,
+.nav-toggle {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--platinum);
+  cursor: pointer;
+  font: inherit;
+  padding: 0.75rem 0.9rem;
+}
+
+.dropdown {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  min-width: 260px;
+  display: grid;
+  gap: 0.4rem;
+  padding: 0.8rem;
+  background: rgba(24, 27, 31, 0.98);
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.dropdown a {
+  padding: 0.7rem 0.8rem;
+  border: 1px solid transparent;
+  color: var(--platinum);
+}
+
+.dropdown a:hover,
+.dropdown a:focus-visible {
+  border-color: rgba(139, 0, 0, 0.8);
+  background: rgba(139, 0, 0, 0.14);
+}
+
+.nav-group:hover .dropdown,
+.nav-group:focus-within .dropdown,
+.nav-group.open .dropdown {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.briefing-cta,
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  transition: 0.2s ease;
+}
+
+.briefing-cta {
+  padding: 0.9rem 1.2rem;
+  border: 1px solid var(--crimson-bright);
+  color: #fff;
+}
+
+.briefing-cta:hover,
+.briefing-cta:focus-visible,
+.button-solid:hover,
+.button-solid:focus-visible {
+  background: var(--crimson);
+  border-color: var(--crimson);
+}
+
+.nav-toggle {
+  display: none;
+  border: 1px solid var(--line-strong);
+  padding-inline: 1rem;
+}
+
+.hero-panel,
+.page-hero {
+  padding-top: 7rem;
+}
+
+.hero-panel {
+  width: min(calc(100% - 2rem), var(--max-width));
+  margin: 0 auto;
+  min-height: calc(100vh - 84px);
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+  align-items: center;
+  gap: 3rem;
+}
+
+.hero-copy {
+  padding-left: 1.4rem;
+  border-left: 2px solid var(--crimson-bright);
+}
+
+.eyebrow,
+.section-kicker {
+  margin: 0 0 1rem;
+  color: var(--slate);
+  font-size: 0.82rem;
+}
+
+h1,
+h2,
+h3,
+p,
+blockquote,
+li {
+  margin-top: 0;
+}
+
+h1 {
+  max-width: 12ch;
+  margin-bottom: 1.2rem;
+  font-size: clamp(3rem, 8vw, 5.8rem);
+  line-height: 0.94;
+}
+
+h2 {
+  margin-bottom: 1rem;
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  line-height: 1;
+}
+
+h3 {
+  margin-bottom: 0.8rem;
+  font-size: 1.3rem;
+}
+
+.lede,
+p,
+li {
+  color: rgba(229, 229, 229, 0.83);
+  line-height: 1.75;
+  font-size: 1.02rem;
+}
+
+.hero-mark {
+  justify-self: center;
+  width: min(100%, 460px);
+  padding: 1.2rem;
+}
+
+.hero-mark img {
+  border: 1px solid var(--line-strong);
+  box-shadow: var(--shadow);
+}
+
+.action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.button {
+  min-height: 52px;
+  padding: 0 1.4rem;
+  border: 1px solid var(--line-strong);
+  color: var(--platinum);
+  font-weight: 600;
+}
+
+.button-solid {
+  background: linear-gradient(135deg, var(--crimson-bright), var(--crimson));
+  border-color: transparent;
+}
+
+.button-ghost:hover,
+.button-ghost:focus-visible {
+  border-color: var(--crimson-bright);
+  background: rgba(139, 0, 0, 0.12);
+}
+
+.section,
+.page-hero {
+  padding-bottom: 5rem;
+}
+
+.split-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 420px);
+  gap: 2rem;
+  align-items: start;
+}
+
+.signal-card,
+.product-card,
+.solution-card,
+.feature-section,
+.table-shell,
+.cta-section,
+.manifesto,
+.tenet-card,
+.diagram-card,
+.console-card {
+  background: rgba(24, 27, 31, 0.84);
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+
+.flow-card {
+  display: grid;
+  gap: 0.8rem;
+  padding: 1.4rem;
+}
+
+.flow-card div {
+  padding: 1rem;
+  background: rgba(229, 229, 229, 0.03);
+  border: 1px solid var(--line);
+  text-align: center;
+  font-family: Consolas, "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+.flow-card span {
+  width: 2px;
+  height: 24px;
+  margin: 0 auto;
+  background: linear-gradient(var(--crimson-bright), transparent);
+}
+
+.section-heading {
+  margin-bottom: 1.5rem;
+}
+
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+.tenet-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.product-card,
+.solution-card,
+.tenet-card {
+  padding: 1.6rem;
+}
+
+.product-code {
+  color: var(--crimson-bright);
+  font-family: Consolas, "Courier New", monospace;
+  letter-spacing: 0.12em;
+}
+
+.product-card a,
+.footer-grid a {
+  color: var(--platinum);
+}
+
+.product-card a {
+  display: inline-block;
+  margin-top: 0.8rem;
+  color: var(--crimson-bright);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.table-shell {
+  overflow-x: auto;
+}
+
+th,
+td {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  font-family: Consolas, "Courier New", monospace;
+  color: var(--platinum);
+  background: rgba(139, 0, 0, 0.18);
+}
+
+.cta-section {
+  text-align: center;
+  padding: 3rem 2rem;
+}
+
+.page-main {
+  padding-top: 2rem;
+}
+
+.page-hero {
+  border-bottom: 1px solid var(--line);
+}
+
+.feature-section {
+  padding: 2rem;
+}
+
+.feature-layout {
+  display: grid;
+  grid-template-columns: minmax(280px, 360px) minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+}
+
+.diagram-card,
+.console-card {
+  min-height: 100%;
+  padding: 1.4rem;
+}
+
+.diagram-card {
+  display: grid;
+  gap: 1rem;
+}
+
+.diagram-node,
+.console-line {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  font-family: Consolas, "Courier New", monospace;
+  letter-spacing: 0.08em;
+}
+
+.diagram-node.active,
+.console-line {
+  border-color: rgba(188, 31, 31, 0.7);
+  background: rgba(139, 0, 0, 0.15);
+}
+
+.numbered-list,
+.plain-list {
+  padding-left: 1.25rem;
+}
+
+.manifesto {
+  margin: 0;
+  padding: 1.8rem 1.8rem 1.8rem 2rem;
+  border-left: 4px solid var(--crimson-bright);
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.tenet-card h2 {
+  color: var(--crimson-bright);
+}
+
+.site-footer {
+  padding: 2rem 0 3rem;
+}
+
+.footer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem;
+  padding: 2rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.footer-grid a,
+.footer-grid p {
+  display: block;
+  margin-bottom: 0.7rem;
+  color: rgba(229, 229, 229, 0.75);
+}
+
+.footer-title {
+  color: var(--platinum);
+}
+
+.footer-bar {
+  padding-top: 1.2rem;
+  border-top: 1px solid var(--line);
+  color: var(--slate);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 960px) {
+  .hero-panel,
+  .split-section,
+  .feature-layout,
+  .product-grid,
+  .tenet-grid,
+  .footer-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-panel {
+    min-height: auto;
+    padding-bottom: 4rem;
+  }
+
+  .nav {
+    flex-wrap: wrap;
+    padding: 1rem 0;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+    margin-left: auto;
+  }
+
+  .nav-menu {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: stretch;
+    border-top: 1px solid var(--line);
+    padding-top: 1rem;
+  }
+
+  .nav-menu.open {
+    display: flex;
+  }
+
+  .nav-group,
+  .dropdown {
+    width: 100%;
+  }
+
+  .dropdown {
+    position: static;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    min-width: 0;
+    margin-top: 0.5rem;
+  }
+
+  .briefing-cta {
+    width: 100%;
+  }
+}
+
+@media (max-width: 640px) {
+  .nav,
+  .section,
+  .page-hero,
+  .site-footer,
+  .hero-panel {
+    width: min(calc(100% - 1.25rem), var(--max-width));
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 12vw, 4rem);
+  }
+
+  .hero-copy {
+    padding-left: 1rem;
+  }
+
+  .feature-section,
+  .cta-section,
+  .product-card,
+  .solution-card,
+  .tenet-card {
+    padding: 1.2rem;
+  }
+}
